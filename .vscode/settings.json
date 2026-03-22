@@ -1,0 +1,9 @@
+{
+  "git.enabled": true,
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "scm.defaultViewMode": "tree",
+  "scm.diffDecorations": "all",
+  "git.showPushSuccessNotification": true,
+  "git.enableSmartCommit": true
+}

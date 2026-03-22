@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  role      Role     @default(client)
+  name      String?
+  phone     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  orders    Order[]
+}
+
+enum Role {
+  client
+  cleaner
+  admin
+}
+
+model Order {
+  id                 String   @id @default(cuid())
+  userId             String   // внешний ключ на User
+  area               Int
+  serviceType        String   // standard, deep, after_renovation
+  roomsCount         Int
+  bathroomsCount     Int
+  additionalServices String[] // массив кодов услуг
+  district           String   // center, standard, distant
+  address            String   // адрес уборки
+  date               DateTime // дата и время уборки
+  comment            String?  // комментарий к заказу
+  total              Int      // итоговая стоимость в рублях
+  breakdown          Json     // детали расчёта (сохраняем как JSON)
+  status             String   @default("pending") // pending, confirmed, completed, cancelled
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
